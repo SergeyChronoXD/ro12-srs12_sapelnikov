@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Обслуживание и настройка ПК — СРС 1.2 (РО 1.2)</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <!-- Прогресс-бар чтения -->
+  <div class="reading-progress" id="readingProgress" role="progressbar" aria-label="Прогресс чтения страницы" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+
+  <!-- Шапка сайта -->
+  <header class="header" id="top">
+    <div class="container header__inner">
+      <div class="header__brand">
+        <span class="header__logo-icon" aria-hidden="true">🖥️</span>
+        <div>
+          <h1 class="header__title">Обслуживание и настройка ПК</h1>
+          <p class="header__subtitle">РО 1.2 — СРС 1.2 (36 тем)</p>
+        </div>
+      </div>
+
+      <!-- Карточка студента -->
+      <aside class="student-card" aria-label="Информация о студенте">
+        <div class="student-card__avatar" role="img" aria-label="Заглушка фото студента">
+          <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true">
+            <rect width="64" height="64" rx="12" fill="var(--accent-soft)"/>
+            <circle cx="32" cy="24" r="11" fill="var(--accent)"/>
+            <path d="M14 54c0-10 8-16 18-16s18 6 18 16" fill="var(--accent)"/>
+          </svg>
+        </div>
+        <div class="student-card__info">
+          <p class="student-card__name"><strong>Сапельников Сергей Витальевич</strong></p>
+          <p class="student-card__meta">Группа: <span>2ПВТ 25-2</span> • Курс: <span>2</span></p>
+          <p class="student-card__meta">Специальность: <span>Информационные Системы</span></p>
+          <p class="student-card__contact">Email: <a href="mailto:fomkare@gmail.com">fomkare@gmail.com</a></p>
+        </div>
+      </aside>
+
+      <!-- Управление (тема и мобильное меню) -->
+      <div class="header__controls">
+        <button type="button" class="btn btn--outline" id="themeToggle" aria-label="Переключить цветовую тему">
+          <span id="themeIcon" aria-hidden="true">🌙</span>
+          <span id="themeText">Тёмная тема</span>
+        </button>
+        <button type="button" class="btn btn--primary burger-btn" id="burgerBtn" aria-expanded="false" aria-controls="topicsSidebar" aria-label="Открыть меню тем">
+          ☰ Темы (36)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Основной макет: боковое меню + контент -->
+  <div class="container layout">
+    <!-- Боковая навигация по 36 темам -->
+    <nav class="sidebar" id="topicsSidebar" aria-label="Навигация по 36 темам СРС">
+      <div class="sidebar__header">
+        <h2 class="sidebar__title">Содержание (36 тем)</h2>
+        <button type="button" class="sidebar__close" id="closeSidebarBtn" aria-label="Закрыть меню">✕</button>
+      </div>
+
+      <div class="sidebar__search">
+        <label for="topicSearch" class="visually-hidden">Поиск по темам</label>
+        <input type="search" id="topicSearch" class="input" placeholder="Поиск темы или термина..." aria-label="Фильтр по темам">
+        <button type="button" class="btn btn--small btn--ghost" id="resetFilterBtn" hidden>Сбросить</button>
+      </div>
+
+      <div class="sidebar__stats">
+        <span>Найдено тем: <strong id="visibleCount">36</strong> / 36</span>
+        <span>Отмечено: <strong id="likedCount">0</strong></span>
+      </div>
+
+      <div class="sidebar__groups" id="navGroupsContainer">
+        <!-- Генерируется через js/script.js -->
+      </div>
+    </nav>
+
+    <!-- Основной контент -->
+    <main class="main" id="mainContent">
+      <!-- Панель статистики и быстрого доступа -->
+      <section class="overview-banner" aria-labelledby="overviewHeading">
+        <h2 id="overviewHeading" class="overview-banner__title">Справочник по дисциплине РО 1.2</h2>
+        <p class="overview-banner__desc">
+          Интерактивное одностраничное пособие охватывает полный цикл работы с персональным компьютером: от архитектуры фон Неймана и сборки комплектующих до установки операционных систем, диагностики и обеспечения информационной безопасности.
+        </p>
+        <div class="overview-banner__badges">
+          <span class="badge">4 раздела</span>
+          <span class="badge">36 тем</span>
+          <a class="badge" href="#multimedia">▶ Мультимедиа</a>
+          <span class="badge">Чистый HTML5 / CSS3 / ES6+</span>
+        </div>
+      </section>
+
+      <!-- Контейнер для 36 секций тем -->
+      <div id="topicsContainer" class="topics-list">
+        <!-- Генерируется через js/script.js -->
+      </div>
+
+      <!-- Блок 2.4: Мультимедиа -->
+      <section class="media-section" id="multimedia" aria-labelledby="mediaHeading">
+        <div class="section-header">
+          <h2 id="mediaHeading">Мультимедиа</h2>
+          <p class="section-subtitle">Видео, аудио и схемы с подписями и указанием источника</p>
+        </div>
+        <h3>Видео</h3>
+        <div class="media-grid">
+          <figure class="media-card">
+            <video controls preload="metadata" poster="media/video/assembly.jpg" src="media/video/assembly.mp4">Ваш браузер не поддерживает видео.</video>
+            <figcaption><strong>Видео 1. Сборка ПК (слайд-ролик без звука)</strong><span class="media-source">Источник: собственный материал проекта (создано программно: Python, FFmpeg)</span></figcaption>
+          </figure>
+          <figure class="media-card">
+            <video controls preload="metadata" poster="media/video/windows.jpg" src="media/video/windows.mp4">Ваш браузер не поддерживает видео.</video>
+            <figcaption><strong>Видео 2. Установка Windows (слайд-ролик без звука)</strong><span class="media-source">Источник: собственный материал проекта (создано программно: Python, FFmpeg)</span></figcaption>
+          </figure>
+          <figure class="media-card">
+            <video controls preload="metadata" poster="media/video/bios.jpg" src="media/video/bios.mp4">Ваш браузер не поддерживает видео.</video>
+            <figcaption><strong>Видео 3. Работа с BIOS/UEFI (слайд-ролик без звука)</strong><span class="media-source">Источник: собственный материал проекта (создано программно: Python, FFmpeg)</span></figcaption>
+          </figure>
+        </div>
+        <h3>Аудио</h3>
+        <div class="media-grid">
+          <figure class="media-card">
+            <audio controls preload="metadata" src="media/audio/hdd.mp3">Ваш браузер не поддерживает аудио.</audio>
+            <figcaption><strong>Аудио 1. Звук работы HDD: раскрутка и перемещение головок</strong><span class="media-source">Источник: собственный материал проекта (синтезированная имитация, не запись устройства)</span></figcaption>
+          </figure>
+          <figure class="media-card">
+            <audio controls preload="metadata" src="media/audio/post.mp3">Ваш браузер не поддерживает аудио.</audio>
+            <figcaption><strong>Аудио 2. Сигналы POST: один короткий; затем длинный и два коротких (значение зависит от производителя BIOS)</strong><span class="media-source">Источник: собственный материал проекта (синтезированная имитация, не запись устройства)</span></figcaption>
+          </figure>
+        </div>
+        <h3>Изображения и схемы</h3>
+        <div class="media-grid">
+          <figure class="media-card">
+            <a href="media/img/von-neumann.svg" target="_blank" rel="noopener"><img src="media/img/von-neumann.svg" alt="Архитектура фон Неймана" loading="lazy"></a>
+            <figcaption><strong>Рис. 1. Архитектура фон Неймана</strong><span class="media-source">Источник: собственный материал проекта (авторская SVG-схема)</span></figcaption>
+          </figure>
+          <figure class="media-card">
+            <a href="media/img/motherboard.svg" target="_blank" rel="noopener"><img src="media/img/motherboard.svg" alt="Материнская плата: основные узлы (упрощённо)" loading="lazy"></a>
+            <figcaption><strong>Рис. 2. Материнская плата: основные узлы (упрощённо)</strong><span class="media-source">Источник: собственный материал проекта (авторская SVG-схема)</span></figcaption>
+          </figure>
+          <figure class="media-card">
+            <a href="media/img/cpu.svg" target="_blank" rel="noopener"><img src="media/img/cpu.svg" alt="Внутреннее устройство процессора (упрощённо)" loading="lazy"></a>
+            <figcaption><strong>Рис. 3. Внутреннее устройство процессора (упрощённо)</strong><span class="media-source">Источник: собственный материал проекта (авторская SVG-схема)</span></figcaption>
+          </figure>
+          <figure class="media-card">
+            <a href="media/img/memory.svg" target="_blank" rel="noopener"><img src="media/img/memory.svg" alt="Иерархия памяти" loading="lazy"></a>
+            <figcaption><strong>Рис. 4. Иерархия памяти</strong><span class="media-source">Источник: собственный материал проекта (авторская SVG-схема)</span></figcaption>
+          </figure>
+          <figure class="media-card">
+            <a href="media/img/hdd-ssd.svg" target="_blank" rel="noopener"><img src="media/img/hdd-ssd.svg" alt="Устройство HDD и SSD" loading="lazy"></a>
+            <figcaption><strong>Рис. 5. Устройство HDD и SSD</strong><span class="media-source">Источник: собственный материал проекта (авторская SVG-схема)</span></figcaption>
+          </figure>
+          <figure class="media-card">
+            <a href="media/img/psu.svg" target="_blank" rel="noopener"><img src="media/img/psu.svg" alt="Блок питания и его разъёмы" loading="lazy"></a>
+            <figcaption><strong>Рис. 6. Блок питания и его разъёмы</strong><span class="media-source">Источник: собственный материал проекта (авторская SVG-схема)</span></figcaption>
+          </figure>
+          <figure class="media-card">
+            <a href="media/img/cooling.svg" target="_blank" rel="noopener"><img src="media/img/cooling.svg" alt="Движение воздуха в корпусе" loading="lazy"></a>
+            <figcaption><strong>Рис. 7. Движение воздуха в корпусе</strong><span class="media-source">Источник: собственный материал проекта (авторская SVG-схема)</span></figcaption>
+          </figure>
+          <figure class="media-card">
+            <a href="media/img/assembly.svg" target="_blank" rel="noopener"><img src="media/img/assembly.svg" alt="Порядок сборки ПК" loading="lazy"></a>
+            <figcaption><strong>Рис. 8. Порядок сборки ПК</strong><span class="media-source">Источник: собственный материал проекта (авторская SVG-схема)</span></figcaption>
+          </figure>
+          <figure class="media-card">
+            <a href="media/img/windows.svg" target="_blank" rel="noopener"><img src="media/img/windows.svg" alt="Этапы установки Windows" loading="lazy"></a>
+            <figcaption><strong>Рис. 9. Этапы установки Windows</strong><span class="media-source">Источник: собственный материал проекта (авторская SVG-схема)</span></figcaption>
+          </figure>
+          <figure class="media-card">
+            <a href="media/img/boot.svg" target="_blank" rel="noopener"><img src="media/img/boot.svg" alt="Загрузка компьютера" loading="lazy"></a>
+            <figcaption><strong>Рис. 10. Загрузка компьютера</strong><span class="media-source">Источник: собственный материал проекта (авторская SVG-схема)</span></figcaption>
+          </figure>
+          <figure class="media-card">
+            <a href="media/img/backup.svg" target="_blank" rel="noopener"><img src="media/img/backup.svg" alt="Правило резервного копирования 3-2-1" loading="lazy"></a>
+            <figcaption><strong>Рис. 11. Правило резервного копирования 3-2-1</strong><span class="media-source">Источник: собственный материал проекта (авторская SVG-схема)</span></figcaption>
+          </figure>
+          <figure class="media-card">
+            <a href="media/img/troubleshoot.svg" target="_blank" rel="noopener"><img src="media/img/troubleshoot.svg" alt="Алгоритм диагностики неисправности" loading="lazy"></a>
+            <figcaption><strong>Рис. 12. Алгоритм диагностики неисправности</strong><span class="media-source">Источник: собственный материал проекта (авторская SVG-схема)</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Блок 2.6: Новейшая информация (Новости и тренды 2024-2025) -->
+      <section class="news-section" id="newsTrends" aria-labelledby="newsHeading">
+        <div class="section-header">
+          <h2 id="newsHeading">Новейшая информация: Новости и тренды (2024–2025)</h2>
+          <p class="section-subtitle">Актуальные стандарты аппаратного обеспечения, ОС и средств диагностики</p>
+        </div>
+
+        <div class="news-grid">
+          <article class="news-card">
+            <span class="news-card__tag">Память и шины</span>
+            <h3>DDR5 CUDIMM и массовый переход на PCIe 5.0 / NVMe Gen5</h3>
+            <p>
+              В 2024–2025 годах модули памяти DDR5 со встроенным тактовым генератором (CUDIMM) преодолели барьер 8000+ МТ/с, а твердотельные накопители NVMe PCIe 5.0 достигли скоростей последовательного чтения до 14 500 МБ/с при сниженном тепловыделении контроллеров.
+            </p>
+            <div class="news-card__footer">
+              <time datetime="2025-01-15">15.01.2025</time>
+              <a href="https://www.samsung.com/semiconductor/minisite/ssd/" target="_blank" rel="noopener noreferrer">Samsung Semiconductor →</a>
+            </div>
+          </article>
+
+          <article class="news-card">
+            <span class="news-card__tag">Операционные системы</span>
+            <h3>Windows 11 24H2 и аппаратные требования UEFI Secure Boot / TPM 2.0</h3>
+            <p>
+              Обновление Windows 11 версии 24H2 ввело поддержку инструкций POPCNT/SSE4.2, фоновую установку патчей (Hotpatching), встроенную поддержку архивов 7z/TAR и расширенные политики безопасности на базе UEFI Secure Boot и изоляции ядра.
+            </p>
+            <div class="news-card__footer">
+              <time datetime="2024-11-20">20.11.2024</time>
+              <a href="https://learn.microsoft.com/ru-ru/windows/release-health/windows11-release-information" target="_blank" rel="noopener noreferrer">Microsoft Learn →</a>
+            </div>
+          </article>
+
+          <article class="news-card">
+            <span class="news-card__tag">Процессоры и ИИ</span>
+            <h3>Локальные NPU-ускорители и телеметрия нового поколения</h3>
+            <p>
+              Современные десктопные и мобильные архитектуры (Intel Core Ultra, AMD Ryzen AI) интегрируют нейропроцессоры (NPU) производительностью от 40 TOPS, а утилиты мониторинга (HWiNFO, Intel XTU) получили алгоритмы предиктивной диагностики деградации кремния.
+            </p>
+            <div class="news-card__footer">
+              <time datetime="2025-02-10">10.02.2025</time>
+              <a href="https://www.intel.com/content/www/us/en/products/docs/processors/core-ultra/core-ultra-series-2-brief.html" target="_blank" rel="noopener noreferrer">Intel Documentation →</a>
+            </div>
+          </article>
+
+          <article class="news-card">
+            <span class="news-card__tag">Диагностика и ПО</span>
+            <h3>Автоматизация обслуживания через winget и PowerShell 7</h3>
+            <p>
+              Стандартный пакетный менеджер Windows (winget) и кроссплатформенный PowerShell 7 стали основным инструментом системных администраторов для пакетного обновления драйверов, ПО и аудита конфигурации оборудования без сторонних утилит.
+            </p>
+            <div class="news-card__footer">
+              <time datetime="2025-03-04">04.03.2025</time>
+              <a href="https://learn.microsoft.com/ru-ru/windows/package-manager/winget/" target="_blank" rel="noopener noreferrer">Документация Winget →</a>
+            </div>
+          </article>
+        </div>
+
+        <p class="last-updated">
+          Дата последнего обновления справочника: <strong id="lastUpdatedDate"></strong>
+        </p>
+      </section>
+
+      <!-- Блок 2.7: Форма обратной связи -->
+      <section class="feedback-section" id="feedback" aria-labelledby="feedbackHeading">
+        <div class="section-header">
+          <h2 id="feedbackHeading">Обратная связь и вопросы по темам</h2>
+          <p class="section-subtitle">Задайте вопрос по любой из 36 тем СРС 1.2</p>
+        </div>
+
+        <form class="feedback-form" id="feedbackForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fbName" class="form-label">Ваше имя *</label>
+              <input type="text" id="fbName" name="name" class="input" placeholder="Например: Иван Иванов" required aria-required="true">
+              <span class="form-error" id="fbNameError" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="fbEmail" class="form-label">Email *</label>
+              <input type="email" id="fbEmail" name="email" class="input" placeholder="name@example.com" required aria-required="true">
+              <span class="form-error" id="fbEmailError" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="fbTopic" class="form-label">Тема вопроса *</label>
+            <input type="text" id="fbTopic" name="topic" class="input" placeholder="Например: Тема 30 — Настройка UEFI Secure Boot" required aria-required="true">
+            <span class="form-error" id="fbTopicError" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="fbMessage" class="form-label">Сообщение *</label>
+            <textarea id="fbMessage" name="message" class="input textarea" rows="4" placeholder="Опишите ваш вопрос или предложение по дополнению материала..." required aria-required="true"></textarea>
+            <span class="form-error" id="fbMessageError" aria-live="polite"></span>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn--primary">Отправить сообщение</button>
+          </div>
+
+          <div class="form-success" id="fbSuccess" role="status" aria-live="polite" hidden>
+            ✅ Сообщение успешно проверено и принято! Спасибо за обращение.
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- Модальное окно для просмотра схемы/примера -->
+  <div class="modal" id="topicModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal__backdrop" id="modalBackdrop"></div>
+    <div class="modal__dialog">
+      <div class="modal__header">
+        <h3 class="modal__title" id="modalTitle">Схема / Справка по теме</h3>
+        <button type="button" class="modal__close" id="modalCloseBtn" aria-label="Закрыть модальное окно">✕</button>
+      </div>
+      <div class="modal__body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Кнопка «Наверх» -->
+  <button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Прокрутить наверх страницы" title="Наверх">
+    ↑
+  </button>
+
+  <!-- Футер (Блок 2.8) -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__info">
+        <p><strong>Сапельников Сергей Витальевич</strong> • Группа: 2ПВТ 25-2 • 2026 г.</p>
+        <p>Дисциплина: РО 1.2. Обслуживание, настройка аппаратно-программного обеспечения компьютера и установка операционных систем ПК</p>
+      </div>
+      <div class="footer__links">
+        <a href="#multimedia">Мультимедиа</a>
+        <a href="#newsTrends">Источники и тренды</a>
+        <a href="#feedback">Обратная связь</a>
+        <a href="#top" class="btn btn--small btn--outline">Наверх ↑</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
